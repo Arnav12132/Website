@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patsons Global — Jute & Home Decor Exports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B2520;
+    --cotton:#F7F2EA;
+    --turmeric:#C97B3C;
+    --olive:#8A8064;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cotton);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+  }
+  a{color:inherit;}
+  .mono{font-family:'JetBrains Mono',monospace;letter-spacing:0.05em;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.25rem 6vw;
+    background:rgba(247,242,234,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(43,37,32,0.08);
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:1.4rem;
+    letter-spacing:-0.01em;
+  }
+  .logo span{color:var(--turmeric);}
+  nav ul{display:flex;gap:2.2rem;list-style:none;}
+  nav a{
+    font-size:0.85rem;
+    text-decoration:none;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-weight:500;
+    opacity:0.75;
+    transition:opacity .2s;
+  }
+  nav a:hover, nav a:focus-visible{opacity:1;color:var(--turmeric);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:88vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:0 6vw;
+    overflow:hidden;
+  }
+  .weave-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    opacity:0.5;
+    background:
+      repeating-linear-gradient(90deg,
+        transparent 0px, transparent 26px,
+        rgba(43,37,32,0.05) 26px, rgba(43,37,32,0.05) 30px),
+      repeating-linear-gradient(0deg,
+        transparent 0px, transparent 26px,
+        rgba(43,37,32,0.05) 26px, rgba(43,37,32,0.05) 30px);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 75%, transparent 100%);
+  }
+  .hero-content{position:relative;z-index:1;max-width:840px;}
+  .eyebrow{
+    font-size:0.8rem;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    color:var(--turmeric);
+    margin-bottom:1.2rem;
+    display:flex;align-items:center;gap:0.6rem;
+  }
+  .eyebrow::before{
+    content:'';
+    display:inline-block;
+    width:28px;height:1px;
+    background:var(--turmeric);
+  }
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(2.6rem, 6.5vw, 5.2rem);
+    line-height:1.05;
+    letter-spacing:-0.015em;
+    margin-bottom:1.6rem;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--turmeric);
+  }
+  .hero p{
+    font-size:clamp(1rem, 1.6vw, 1.2rem);
+    max-width:560px;
+    opacity:0.8;
+    margin-bottom:2.4rem;
+  }
+  .btn-row{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:0.5rem;
+    padding:0.95rem 1.8rem;
+    border-radius:2px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.95rem;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--cotton);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(43,37,32,0.25);}
+  .btn-ghost{
+    border:1px solid rgba(43,37,32,0.25);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px);}
+
+  /* ===== SECTION SHARED ===== */
+  section{padding:7rem 6vw;}
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:1.5rem;
+    margin-bottom:3.5rem;
+    border-bottom:1px solid rgba(43,37,32,0.12);
+    padding-bottom:1.5rem;
+  }
+  .section-head h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(1.8rem, 3.5vw, 2.8rem);
+    letter-spacing:-0.01em;
+  }
+  .section-tag{
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.15em;
+    color:var(--olive);
+  }
+
+  /* ===== PRODUCTS ===== */
+  .products{background:var(--white);}
+  .product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:0;
+    border:1px solid rgba(43,37,32,0.1);
+  }
+  .product-card{
+    padding:2.2rem 1.8rem;
+    border-right:1px solid rgba(43,37,32,0.1);
+    border-bottom:1px solid rgba(43,37,32,0.1);
+    transition:background .25s;
+    position:relative;
+  }
+  .product-card:hover{background:var(--cotton);}
+  .product-card .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;
+    color:var(--turmeric);
+    margin-bottom:1.2rem;
+    display:block;
+  }
+  .product-card h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.35rem;
+    margin-bottom:0.6rem;
+  }
+  .product-card p{
+    font-size:0.9rem;
+    opacity:0.7;
+  }
+
+  /* ===== ABOUT / CRAFT ===== */
+  .craft{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:4rem;
+    align-items:center;
+  }
+  .craft-text h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(1.8rem, 3.5vw, 2.6rem);
+    margin-bottom:1.5rem;
+    line-height:1.2;
+  }
+  .craft-text p{
+    opacity:0.78;
+    margin-bottom:1.2rem;
+    max-width:46ch;
+  }
+  .craft-visual{
+    aspect-ratio:4/5;
+    background:
+      repeating-linear-gradient(45deg, var(--olive) 0px, var(--olive) 2px, transparent 2px, transparent 14px),
+      repeating-linear-gradient(-45deg, var(--turmeric) 0px, var(--turmeric) 2px, transparent 2px, transparent 14px),
+      var(--ink);
+    background-blend-mode:overlay, overlay, normal;
+    border-radius:2px;
+    position:relative;
+    overflow:hidden;
+  }
+  .craft-visual::after{
+    content:'PATSONS GLOBAL · WOVEN IN INDIA · EST. SOURCING NETWORK';
+    position:absolute;
+    bottom:1.5rem;left:1.5rem;right:1.5rem;
+    color:var(--cotton);
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;
+    letter-spacing:0.15em;
+    opacity:0.85;
+  }
+
+  /* ===== CAPABILITIES STRIP ===== */
+  .strip{
+    background:var(--ink);
+    color:var(--cotton);
+  }
+  .strip .section-head{border-bottom-color:rgba(247,242,234,0.15);}
+  .strip .section-tag{color:var(--turmeric);}
+  .strip-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:2.5rem;
+  }
+  .strip-item .mono{font-size:0.75rem;color:var(--turmeric);display:block;margin-bottom:0.8rem;}
+  .strip-item h3{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;margin-bottom:0.5rem;}
+  .strip-item p{opacity:0.65;font-size:0.9rem;}
+
+  /* ===== CONTACT / CARGO LABEL ===== */
+  .contact{
+    display:flex;
+    justify-content:center;
+  }
+  .cargo-label{
+    width:100%;
+    max-width:680px;
+    border:2px solid var(--ink);
+    border-radius:4px;
+    background:var(--white);
+    position:relative;
+    padding:0;
+  }
+  .cargo-label::before{
+    content:'';
+    position:absolute;
+    top:18px;left:18px;right:18px;bottom:18px;
+    border:1px dashed rgba(43,37,32,0.25);
+    pointer-events:none;
+    border-radius:2px;
+  }
+  .cargo-top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    padding:2.2rem 2.2rem 1.4rem;
+    border-bottom:1px dashed rgba(43,37,32,0.25);
+    margin:0 18px;
+  }
+  .cargo-top h2{
+    font-family:'Fraunces',serif;
+    font-size:2rem;
+    font-weight:600;
+  }
+  .cargo-top .stamp{
+    border:2px solid var(--turmeric);
+    color:var(--turmeric);
+    padding:0.4rem 0.8rem;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    transform:rotate(6deg);
+    border-radius:2px;
+  }
+  .cargo-body{padding:1.8rem 2.2rem 2.4rem;margin:0 18px;}
+  .cargo-row{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:0.5rem 1.5rem;
+    padding:0.85rem 0;
+    border-bottom:1px solid rgba(43,37,32,0.08);
+    font-size:0.95rem;
+  }
+  .cargo-row:last-of-type{border-bottom:none;}
+  .cargo-row .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--olive);
+    align-self:center;
+  }
+  .cargo-row a{
+    color:var(--ink);
+    text-decoration:none;
+    font-weight:600;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s, color .2s;
+  }
+  .cargo-row a:hover{color:var(--turmeric);border-color:var(--turmeric);}
+  .cargo-cta{
+    margin-top:1.8rem;
+    display:flex;gap:1rem;flex-wrap:wrap;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    text-align:center;
+    padding:3rem 6vw;
+    font-size:0.8rem;
+    opacity:0.55;
+  }
+
+  @media (max-width:760px){
+    nav ul{display:none;}
+    section{padding:4.5rem 6vw;}
+    .craft{grid-template-columns:1fr;gap:2.5rem;}
+    .craft-visual{order:-1;aspect-ratio:16/10;}
+    .cargo-top{flex-direction:column;gap:1rem;}
+    .cargo-row{grid-template-columns:1fr;gap:0.3rem;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Patsons <span>Global</span></div>
+  <ul>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#craft">Our Craft</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="weave-bg" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Manufacturer &amp; Exporter · India</div>
+    <h1>Woven by hand,<br><em>shipped</em> worldwide.</h1>
+    <p>Patsons Global supplies jute and natural-fibre home decor — bags, rugs, cushion covers and wall hangings — to retailers and importers across Europe, the Middle East, and beyond.</p>
+    <div class="btn-row">
+      <a href="#contact" class="btn btn-primary">Request Wholesale Catalogue</a>
+      <a href="#products" class="btn btn-ghost">View Products</a>
+    </div>
+  </div>
+</header>
+
+<section class="products" id="products">
+  <div class="section-head">
+    <h2>What we make</h2>
+    <span class="section-tag mono">Product Range</span>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <span class="num mono">01</span>
+      <h3>Jute Bags &amp; Totes</h3>
+      <p>Everyday carryalls and market totes, hand-stitched in natural and dyed jute blends.</p>
+    </div>
+    <div class="product-card">
+      <span class="num mono">02</span>
+      <h3>Rugs &amp; Dhurries</h3>
+      <p>Flatwoven floor coverings in earthy palettes, sized for residential and hospitality use.</p>
+    </div>
+    <div class="product-card">
+      <span class="num mono">03</span>
+      <h3>Cushion Covers</h3>
+      <p>Textured, color-blocked covers designed for the boho and Scandi-inspired home.</p>
+    </div>
+    <div class="product-card">
+      <span class="num mono">04</span>
+      <h3>Wall Hangings</h3>
+      <p>Woven and macramé-style panels that bring warmth and texture to any wall.</p>
+    </div>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="craft">
+    <div class="craft-text">
+      <h2>Made by artisan hands, built for global retail.</h2>
+      <p>Every Patsons Global product begins as raw jute fibre, processed and woven by skilled artisans using techniques passed down through generations. We bridge that craftsmanship with the consistency, packaging, and lead times that modern importers expect.</p>
+      <p>From small wholesale orders to container-scale shipments, we work directly with our production partners to keep quality consistent and timelines reliable.</p>
+      <a href="#contact" class="btn btn-primary" style="margin-top:0.5rem;">Get in Touch</a>
+    </div>
+    <div class="craft-visual" role="img" aria-label="Woven texture pattern representing jute craftsmanship"></div>
+  </div>
+</section>
+
+<section class="strip" id="capabilities">
+  <div class="section-head">
+    <h2>Working with us</h2>
+    <span class="section-tag mono">Capabilities</span>
+  </div>
+  <div class="strip-grid">
+    <div class="strip-item">
+      <span class="mono">MOQ</span>
+      <h3>Flexible Minimums</h3>
+      <p>Order quantities suited to boutique retailers as well as larger import volumes.</p>
+    </div>
+    <div class="strip-item">
+      <span class="mono">SAMPLES</span>
+      <h3>Pre-Order Samples</h3>
+      <p>Physical samples available before you commit, so you know exactly what you're getting.</p>
+    </div>
+    <div class="strip-item">
+      <span class="mono">SHIPPING</span>
+      <h3>Export Ready</h3>
+      <p>Packed and documented for international freight, with support for your preferred forwarder.</p>
+    </div>
+    <div class="strip-item">
+      <span class="mono">SOURCING</span>
+      <h3>Sustainable Materials</h3>
+      <p>Natural jute and cotton fibres, sourced with an eye on sustainable production practices.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head">
+    <h2>Get in touch</h2>
+    <span class="section-tag mono">Wholesale Inquiries</span>
+  </div>
+  <div class="contact">
+    <div class="cargo-label">
+      <div class="cargo-top">
+        <h2>Shipping<br>Manifest</h2>
+        <div class="stamp">EXPORT READY</div>
+      </div>
+      <div class="cargo-body">
+        <div class="cargo-row">
+          <span class="label">Consignor</span>
+          <span>Patsons Global, India</span>
+        </div>
+        <div class="cargo-row">
+          <span class="label">Goods</span>
+          <span>Jute bags · Rugs · Cushion covers · Wall hangings</span>
+        </div>
+        <div class="cargo-row">
+          <span class="label">Founder</span>
+          <span>Arnav Pathela</span>
+        </div>
+        <div class="cargo-row">
+          <span class="label">Email</span>
+          <a href="mailto:info@patsonsglobal.com">info@patsonsglobal.com</a>
+        </div>
+        <div class="cargo-row">
+          <span class="label">WhatsApp</span>
+          <a href="https://wa.me/918448801918" target="_blank" rel="noopener">+91 84488 01918</a>
+        </div>
+        <div class="cargo-row">
+          <span class="label">Instagram</span>
+          <a href="https://www.instagram.com/patsonsglobal" target="_blank" rel="noopener">@patsonsglobal</a>
+        </div>
+        <div class="cargo-cta">
+          <a href="mailto:info@patsonsglobal.com" class="btn btn-primary">Request Catalogue</a>
+          <a href="https://wa.me/918448801918" target="_blank" rel="noopener" class="btn btn-ghost">Message on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Patsons Global. Jute &amp; natural fibre home decor, exported worldwide.
+</footer>
+
+</body>
+</html>
